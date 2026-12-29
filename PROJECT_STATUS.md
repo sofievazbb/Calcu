@@ -21,6 +21,12 @@ Versión 1.0.0. La app está completa y probada; **falta publicarla**, porque de
 | 13. PWA sin conexión | Terminada |
 | 14. Pruebas y publicación | Pruebas terminadas; publicación pendiente |
 
+## Última verificación
+
+- Pruebas unitarias: 228 aprobadas.
+- Pruebas de navegador: 7 de 7 en Chromium y 7 de 7 en WebKit, en GitHub Actions.
+- Actualización de 1.0.0 a 1.0.1, comprobada a mano en Chromium: la app avisa, espera a que aceptes y conserva las respuestas.
+
 ## Pendiente
 
 1. **Publicar.** El flujo está listo. Requiere llevar el código a `main`, hacer público el repositorio (o usar la alternativa del README) y activar Pages.
