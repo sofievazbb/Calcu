@@ -74,7 +74,8 @@ export const rankReady = (rank: number, m: Milestones) => RANKS[rank - 1].units.
 export function rankProgress(m: Milestones): { done: number; total: number } {
   const units = RANKS[m.rank - 1].units;
   const total = units.reduce((a, u) => a + u.nodes.length + 1, 0) + 1;
-  const done = units.reduce((a, u) => a + u.nodes.filter((n) => nodeDone(n, m)).length + (m.units.has(u.id) ? 1 : 0), 0) + (m.crown ? 1 : 0);
+  // Aprobar la evaluación acredita toda la unidad, aunque te hayas saltado lecciones.
+  const done = units.reduce((a, u) => a + (m.units.has(u.id) ? u.nodes.length + 1 : u.nodes.filter((n) => nodeDone(n, m)).length), 0) + (m.crown ? 1 : 0);
   return { done, total };
 }
 /** Siguiente paso en el mapa: primera lección abierta sin completar, evaluación o examen de ascenso. */

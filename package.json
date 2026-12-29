@@ -12,7 +12,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "icons": "node scripts/make-icons.mjs",
-    "e2e": "node scripts/e2e.mjs"
+    "e2e": "node tests/e2e/run.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.1",

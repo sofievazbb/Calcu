@@ -2,7 +2,7 @@ import { Rng } from './rng';
 import { gcd, mxn, Q } from './rational';
 import { FIN, FIN_TECHS } from './finance';
 import { MEM_GAMES } from './memory';
-import { SORO_SKILLS } from './soroban';
+import { SORO_SKILLS, type SoroProblem } from './soroban';
 import {
   add, addMany, build, cbrt, combo, cube, decAdd, decDiv, decMul, div, divRem, estimate, f, frac, mul, pct, pctSteps,
   power, S, simplify, sqrt, sqrtEst, square, sub, val,
@@ -487,10 +487,18 @@ function fr3(r: Rng, max: number, lvl: number): Exercise {
   });
 }
 
+/** Un problema del curso de soroban como ejercicio de dictado mental. */
+export function soroFrom(p: SoroProblem, lvl: number): Exercise {
+  const steps: Step[] = p.stages.map((s) => ({ t: `${s.label} → el ábaco muestra ${f(Number(s.rods.join('')))}` }));
+  const e = build({ cat: 'soroban', tech: p.skill, lvl, expr: p.expr, ask: p.dictation.length > 1 ? 'Resultado en tu ábaco mental' : 'Resuélvelo en tu ábaco mental', steps, keyExtra: 'm' });
+  if (p.dictation.length > 1) return { ...e, flash: { frames: p.dictation, ms: Math.max(700, 2100 - lvl * 110), gap: 180 }, ms: 3200 };
+  return { ...e, ms: 2500 + p.stages.length * 1800 };
+}
+
 /** Ejercicio de soroban: leer el ábaco, operar sobre él o seguir un dictado sin verlo. */
 export function soroExercise(r: Rng, lvl: number, skill?: string): Exercise {
-  if (!skill && lvl <= 2) {
-    const d = lvl + 1;
+  if (skill === 'soro-valor' || (!skill && lvl <= 2)) {
+    const d = Math.min(4, lvl <= 2 ? lvl + 1 : 1 + Math.ceil(lvl / 3));
     const n = r.int(10 ** (d - 1), 10 ** d - 1);
     return { ...build({ cat: 'soroban', tech: 'soro-valor', lvl, expr: f(n), ask: '¿Qué número muestra el soroban?', steps: [{ t: 'Lee cada varilla: cielo vale 5, cada cuenta de tierra vale 1.' }], keyExtra: 'v' }), soro: { value: n, rods: d + 1 }, ms: 1500 + d * 900 };
   }
@@ -502,15 +510,8 @@ export function soroExercise(r: Rng, lvl: number, skill?: string): Exercise {
   };
   const [id, l] = skill ? ([skill, Math.min(3, Math.max(1, Math.ceil(lvl / 3)))] as [string, number]) : r.pick(byLvl[lvl]);
   const p = SORO_SKILLS.find((s) => s.id === id)!.gen(r, l);
-  const steps: Step[] = p.stages.map((s) => ({ t: `${s.label} → el ábaco muestra ${f(Number(s.rods.join('')))}` }));
-  const e = build({ cat: 'soroban', tech: id, lvl, expr: p.expr, ask: p.dictation.length > 1 ? 'Resultado en tu ábaco mental' : 'Resuélvelo en tu ábaco mental', steps, keyExtra: 'm' });
-  if (p.dictation.length > 1) {
-    const ms = Math.max(700, 2100 - lvl * 110);
-    return { ...e, flash: { frames: p.dictation, ms, gap: 180 }, ms: 3200 };
-  }
-  return { ...e, ms: 2500 + p.stages.length * 1800 };
+  return soroFrom(p, lvl);
 }
-
 /** Ejercicio de una categoría en un nivel (1–10). */
 export function genCat(cat: Category, lvl: number, r: Rng): Exercise {
   const l = Math.min(10, Math.max(1, Math.round(lvl)));

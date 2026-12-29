@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import pkg from './package.json' with { type: 'json' };
 
 /** En producción la app declara que no puede hablar con ningún servidor ajeno. */
 function csp(): Plugin {
@@ -24,6 +25,7 @@ function csp(): Plugin {
 export default defineConfig({
   // Rutas relativas: funciona igual en https://usuario.github.io/<repo>/, en localhost o en cualquier subcarpeta.
   base: './',
+  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   plugins: [
     react(),
     csp(),

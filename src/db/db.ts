@@ -2,6 +2,7 @@ import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { Agg, Attempt, DayAgg, Ev } from '../core/model';
 import type { Card } from '../core/srs';
 import type { Mission } from '../core/missions';
+import type { Plan } from '../core/plan';
 
 export interface Settings {
   theme: 'auto' | 'claro' | 'oscuro';
@@ -47,6 +48,7 @@ export function open(name = DB_NAME): Promise<DB> {
 
 export interface Loaded {
   agg: Agg | undefined;
+  plan: Plan | undefined;
   settings: Partial<Settings> | undefined;
   days: DayAgg[];
   events: Ev[];
@@ -55,11 +57,11 @@ export interface Loaded {
 }
 export async function loadAll(db: DB): Promise<Loaded> {
   const tx = db.transaction(['kv', 'days', 'events', 'cards', 'missions']);
-  const [agg, settings, days, events, cards, missions] = await Promise.all([
-    tx.objectStore('kv').get('agg'), tx.objectStore('kv').get('settings'), tx.objectStore('days').getAll(),
+  const [agg, plan, settings, days, events, cards, missions] = await Promise.all([
+    tx.objectStore('kv').get('agg'), tx.objectStore('kv').get('plan'), tx.objectStore('kv').get('settings'), tx.objectStore('days').getAll(),
     tx.objectStore('events').index('ts').getAll(), tx.objectStore('cards').getAll(), tx.objectStore('missions').getAll(),
   ]);
-  return { agg: agg as Agg | undefined, settings: settings as Partial<Settings> | undefined, days, events, cards, missions };
+  return { agg: agg as Agg | undefined, plan: plan as Plan | undefined, settings: settings as Partial<Settings> | undefined, days, events, cards, missions };
 }
 
 /** Intento + agregados + tarjeta en una sola transacción: o se guarda todo o nada. */

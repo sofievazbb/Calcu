@@ -7,6 +7,7 @@ import { practiceLevel, ratingOf, type Agg } from './model';
 import { check, type Verdict } from './answer';
 import { INTERVALS, type Card } from './srs';
 import { Rng } from './rng';
+import { RETO_BY_ID } from '../content/path';
 
 /** Configuración completa de una sesión. Viaja en la URL, así que recargar no la pierde. */
 export interface SessionCfg {
@@ -41,8 +42,8 @@ export interface Answered {
 export interface Ctx {
   agg: Agg;
   due: Card[];
+  /** Nodos de la unidad que se evalúa. */
   unitTechs?: string[];
-  retoCat?: Category;
 }
 
 /** Reglas visibles y límites de cada modalidad. */
@@ -168,8 +169,11 @@ export class Session {
       case 'dominio':
         return { e: genTech(tech!, this.answers.length < 4 ? 2 : 3, r) };
       case 'unidad': {
+        // Las unidades de Maestro evalúan categorías de alto nivel en vez de técnicas.
         const ts = this.ctx.unitTechs!;
-        return { e: genTech(ts[this.answers.length % ts.length], 2, r) };
+        const id = ts[this.answers.length % ts.length];
+        const reto = RETO_BY_ID[id];
+        return { e: reto ? genCat(reto.cat, reto.lvl, r) : genTech(id, 2, r) };
       }
       case 'reto': {
         const c = this.cat();

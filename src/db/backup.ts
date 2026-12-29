@@ -64,6 +64,7 @@ export async function importData(db: DB, b: Backup, mode: ImportMode): Promise<{
   for (const c of cards.values()) void tx.objectStore('cards').put(c);
   for (const m of missions.values()) void tx.objectStore('missions').put(m);
   void tx.objectStore('kv').put(agg, 'agg');
+  void tx.objectStore('kv').delete('plan');
   void tx.objectStore('kv').put({ ...b.settings, ...(cur?.settings ?? {}) }, 'settings');
   await tx.done;
   return { attempts: attempts.length - (cur?.attempts.length ?? 0), events: events.length - (cur?.events.length ?? 0) };
