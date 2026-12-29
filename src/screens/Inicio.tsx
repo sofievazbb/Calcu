@@ -113,7 +113,7 @@ export function Inicio() {
         <div className="stack lg">
           <Section title="Tu entrenador">
             <div className="card stack sm" data-coach>
-              <p>{tip?.text ?? sampleNote(agg) ?? 'Tu desempeño es estable. Sigue con el plan de hoy para generar datos nuevos.'}</p>
+              <p>{tip?.text ?? sampleNote(agg) ?? (diag ? 'Tu desempeño es estable. Sigue con el plan de hoy para generar datos nuevos.' : 'Todavía no veo un patrón claro. Con el diagnóstico tendré un punto de partida para cada categoría.')}</p>
               {tip?.action && <a className="link" href={tip.action.href}>{tip.action.label}<Icon n="next" width={16} /></a>}
             </div>
           </Section>

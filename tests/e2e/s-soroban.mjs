@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { answer, devices, readDb, watch } from './lib.mjs';
+import { WAIT, answer, devices, readDb, watch } from './lib.mjs';
 
 /** iPhone: las tres etapas de una habilidad moviendo cuentas de verdad, más la evaluación de unidad. */
 export default async function ({ browser, url, note, shot }) {
   const c = await browser.newContext({ ...devices['iPhone 14'], serviceWorkers: 'block' });
   const p = await c.newPage();
-  p.setDefaultTimeout(8000);
+  p.setDefaultTimeout(WAIT);
   const err = watch(p);
   await p.clock.install();
   p.fast = true;

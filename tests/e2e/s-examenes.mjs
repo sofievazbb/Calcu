@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { answer, ready, readDb, watch } from './lib.mjs';
+import { WAIT, answer, ready, readDb, watch } from './lib.mjs';
 
 /** Escritorio: examen general con saltos, reporte, repetición idéntica, comparación, velocidad e historial. */
 export default async function ({ browser, url, note, shot }) {
   const c = await browser.newContext({ viewport: { width: 1280, height: 860 }, serviceWorkers: 'block' });
   const p = await c.newPage();
-  p.setDefaultTimeout(8000);
+  p.setDefaultTimeout(WAIT);
   const err = watch(p);
   await p.goto(url + '#/examenes');
   await p.getByRole('radio', { name: 'Intermedio' }).click();

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Icon } from './icons';
 import { back } from './router';
 
@@ -83,7 +83,7 @@ export function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boo
 }
 export function Dialog({ open, title, children, onClose }: { open: boolean; title: string; children: ReactNode; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const d = ref.current!;
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();

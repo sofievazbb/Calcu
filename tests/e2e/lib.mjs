@@ -5,6 +5,8 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
 export { chromium, devices };
+/** Espera máxima por acción; los servidores de integración son más lentos que una computadora normal. */
+export const WAIT = process.env.CI ? 30000 : 10000;
 
 const DIST = fileURLToPath(new URL('../../dist/', import.meta.url));
 const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };

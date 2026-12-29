@@ -9,7 +9,7 @@ import { milestones, nextStep } from '../core/progress';
 import { cfgFromQuery, cfgKey, MASTERY, PENALTY_MS, Session, SURVIVAL_LIVES, UNIT_TEST, type SessionCfg } from '../core/session';
 import { CAT_NAME, MODE_NAME, type Mode } from '../core/types';
 import { addEvents, newSid, record, sessionCtx, useMilestones, useStore } from '../store/store';
-import { Solve, type Reply } from '../ui/ask';
+import { Prompt, Solve, type Reply } from '../ui/ask';
 import { Icon } from '../ui/icons';
 import { Bar, Confirm, cx, Page, pct, Section, Stat } from '../ui/kit';
 import { sesion, stepLink } from '../core/plan';
@@ -186,7 +186,7 @@ function Runner({ cfg, again }: { cfg: SessionCfg; again: () => void }) {
       </div>
       {sheet && last ? (
         <>
-          <div className="stage" />
+          <div className="stage"><Prompt e={last.e} done /></div>
           <Solution last={last} label={s.over ? 'Ver resultados' : 'Siguiente'} onNext={() => { setSheet(false); if (s.over) finish(); }} />
         </>
       ) : s.item ? (

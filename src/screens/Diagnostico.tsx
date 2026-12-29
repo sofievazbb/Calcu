@@ -110,7 +110,7 @@ export function SkillRows({ now, from }: { now: Partial<Record<Category, number>
   return (
     <div>
       {DIAG_CATS.filter((c) => now[c] !== undefined).map((c) => (
-        <Row key={c} name={CAT_NAME[c]} v={now[c]!} from={from?.[c]} text={now[c]!.toFixed(1)} />
+        <Row key={c} name={CAT_NAME[c]} v={now[c]!} from={from?.[c]} text={Math.min(10, now[c]!).toFixed(1)} />
       ))}
     </div>
   );

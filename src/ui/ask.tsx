@@ -145,7 +145,8 @@ export function Solve({ e, onAnswer, limitMs, below, initial = '', submit = 'Res
     },
     [e],
   );
-  useEffect(() => {
+  // En la misma confirmación que pinta la pregunta: ninguna tecla rápida se pierde.
+  useLayoutEffect(() => {
     if (phase !== 'ask') return;
     const f = (ev: KeyboardEvent) => {
       if (ev.ctrlKey || ev.metaKey || ev.altKey || document.querySelector('dialog[open]')) return;

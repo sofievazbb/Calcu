@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { answer, readDb, watch } from './lib.mjs';
+import { WAIT, answer, readDb, watch } from './lib.mjs';
 
 /** Instalación, uso sin conexión, persistencia, respaldo entre dos dispositivos y borrado. */
 export default async function ({ browser, url, srv, note, shot }) {
   const c = await browser.newContext({ viewport: { width: 1100, height: 820 }, colorScheme: 'dark', acceptDownloads: true });
   let p = await c.newPage();
-  p.setDefaultTimeout(8000);
+  p.setDefaultTimeout(WAIT);
   let err = watch(p);
   const alien = [];
   c.on('request', (r) => !r.url().startsWith(url) && !r.url().startsWith('blob:') && !r.url().startsWith('data:') && alien.push(r.url()));
@@ -30,7 +30,7 @@ export default async function ({ browser, url, srv, note, shot }) {
   await c.setOffline(true);
   await p.close();
   p = await c.newPage();
-  p.setDefaultTimeout(8000);
+  p.setDefaultTimeout(WAIT);
   err = watch(p);
   await p.goto(url);
   await p.waitForSelector('[data-rank]');
@@ -65,7 +65,7 @@ export default async function ({ browser, url, srv, note, shot }) {
   await shot(p, 'inicio-oscuro');
   await p.close();
   p = await c.newPage();
-  p.setDefaultTimeout(8000);
+  p.setDefaultTimeout(WAIT);
   err = watch(p);
   await p.goto(url);
   await p.waitForSelector('[data-xp]');
@@ -85,7 +85,7 @@ export default async function ({ browser, url, srv, note, shot }) {
   const s2 = await serve();
   const c2 = await browser.newContext({ serviceWorkers: 'block' });
   const q = await c2.newPage();
-  q.setDefaultTimeout(8000);
+  q.setDefaultTimeout(WAIT);
   const err2 = watch(q);
   await q.goto(s2.url + '#/sesion?mode=libre&cats=suma&lvl=3');
   for (let i = 0; i < 3; i++) await answer(q);

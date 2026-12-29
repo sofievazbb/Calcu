@@ -8,7 +8,7 @@ import { Rng } from '../core/rng';
 import { MASTERY } from '../core/session';
 import type { Exercise, Step } from '../core/types';
 import { addEvents, newSid, record, useMilestones } from '../store/store';
-import { Solve, type Reply } from '../ui/ask';
+import { Prompt, Solve, type Reply } from '../ui/ask';
 import { Icon } from '../ui/icons';
 import { Bar, Confirm, Page, pct, Section, Stat } from '../ui/kit';
 import { sesion, stepLink } from '../core/plan';
@@ -162,7 +162,7 @@ function Guided({ e, last, onDone }: { e: Exercise; last: boolean; onDone: () =>
   };
   if (direct)
     return sol ? (
-      <><div className="stage" /><Solution last={sol} onNext={onDone} label={last ? 'Ahora por tu cuenta' : 'Siguiente'} /></>
+      <><div className="stage"><Prompt e={sol.e} done /></div><Solution last={sol} onNext={onDone} label={last ? 'Ahora por tu cuenta' : 'Siguiente'} /></>
     ) : (
       <Solve e={e} onAnswer={(r) => { const v = check(e.ans, r.given); beep(v.ok ? 'ok' : 'no'); setSol({ e, given: r.given, v, ms: r.ms }); }} below={<div style={{ minHeight: 40 }} />} />
     );
@@ -224,7 +224,7 @@ function Alone({ id, list, i, setI, onEnd }: { id: string; list: Exercise[]; i: 
     else setSheet(true);
   };
   return sheet && last ? (
-    <><div className="stage" /><Solution last={last} onNext={advance} label={i + 1 < list.length ? 'Siguiente' : 'Ver resultado'} /></>
+    <><div className="stage"><Prompt e={last.e} done /></div><Solution last={last} onNext={advance} label={i + 1 < list.length ? 'Siguiente' : 'Ver resultado'} /></>
   ) : (
     <Solve key={i} e={list[i]} onAnswer={reply} below={<LastLine last={last} />} />
   );

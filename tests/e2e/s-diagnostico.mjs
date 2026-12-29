@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { answer, current, devices, readDb, ready, right, watch } from './lib.mjs';
+import { WAIT, answer, current, devices, readDb, ready, right, watch } from './lib.mjs';
 
 /** iPhone: diagnóstico completo → perfil → plan → lección guiada → prueba de dominio. */
 export default async function ({ browser, url, note, shot }) {
   const c = await browser.newContext({ ...devices['iPhone 14'], serviceWorkers: 'block' });
   const p = await c.newPage();
-  p.setDefaultTimeout(15000);
+  p.setDefaultTimeout(WAIT);
   const err = watch(p);
   await p.clock.install();
   p.fast = true;

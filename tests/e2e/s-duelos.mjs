@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { answer, current, devices, readDb, watch } from './lib.mjs';
+import { WAIT, answer, current, devices, readDb, watch } from './lib.mjs';
 
 /** iPhone: duelo ganado, duelo perdido, liga, contrarreloj, supervivencia, precisión y retos. */
 export default async function ({ browser, url, note, shot }) {
   const c = await browser.newContext({ ...devices['iPhone 14'], serviceWorkers: 'block' });
   const p = await c.newPage();
-  p.setDefaultTimeout(8000);
+  p.setDefaultTimeout(WAIT);
   const err = watch(p);
   await p.clock.install();
   await p.goto(url + '#/competir');

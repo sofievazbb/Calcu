@@ -109,7 +109,7 @@ function Resumen() {
           </Section>
           <Section title="Habilidad por categoría" action={diag ? <a className="link" href="#/diagnostico/resultado">Diagnóstico</a> : undefined}>
             <p className="small muted">De 0 a 10, según la dificultad que resuelves con soltura.{diag ? ' La marca vertical es tu diagnóstico inicial.' : ''}</p>
-            <div>{[...DIAG_CATS, 'finanzas' as const, 'soroban' as const].filter((c) => ratings[c] !== undefined).map((c) => <Row key={c} name={CAT_NAME[c]} v={ratings[c]!} from={diag?.report.ratings[c]} text={ratings[c]!.toFixed(1)} />)}</div>
+            <div>{[...DIAG_CATS, 'finanzas' as const, 'soroban' as const].filter((c) => ratings[c] !== undefined).map((c) => <Row key={c} name={CAT_NAME[c]} v={ratings[c]!} from={diag?.report.ratings[c]} text={Math.min(10, ratings[c]!).toFixed(1)} />)}</div>
           </Section>
           <Errors />
         </div>

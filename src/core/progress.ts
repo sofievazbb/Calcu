@@ -66,7 +66,8 @@ export function unitOpen(u: Unit & { rank: number }, m: Milestones): boolean {
 export const unitDone = (id: string, m: Milestones) => m.units.has(id);
 export function nodeOpen(u: Unit & { rank: number }, i: number, m: Milestones): boolean {
   if (!unitOpen(u, m)) return false;
-  return i === 0 || u.rank < m.rank || nodeDone(u.nodes[i - 1], m) || nodeDone(u.nodes[i], m);
+  // Aprobar la evaluación libera las lecciones que te saltaste.
+  return i === 0 || u.rank < m.rank || unitDone(u.id, m) || nodeDone(u.nodes[i - 1], m) || nodeDone(u.nodes[i], m);
 }
 /** El examen de ascenso se habilita al aprobar todas las unidades de la categoría. */
 export const rankReady = (rank: number, m: Milestones) => RANKS[rank - 1].units.every((u) => m.units.has(u.id));

@@ -212,7 +212,7 @@ export function Row({ name, v, max = 10, from, text, href }: { name: string; v: 
       <span>{name}</span>
       <span className="t">
         <i style={{ width: `${Math.max(1.5, Math.min(100, (v / max) * 100))}%` }} />
-        {from !== undefined && <em style={{ left: `calc(${Math.min(100, (from / max) * 100)}% - 1px)` }} title={`Diagnóstico inicial: ${from.toFixed(1)}`} />}
+        {from !== undefined && <em style={{ left: `calc(${Math.min(100, (from / max) * 100)}% - 1px)` }} title={`Diagnóstico inicial: ${Math.min(max, from).toFixed(1)}`} />}
       </span>
       <b>{text}</b>
     </>
