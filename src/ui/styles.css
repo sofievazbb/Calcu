@@ -334,3 +334,18 @@ dialog::backdrop { background: rgb(5 14 11 / 0.55); }
 /* Las sesiones ocupan toda la pantalla: sin navegación que distraiga. */
 .app:has(> .play) { padding: 0; }
 .app:has(> .play) > .tabs { display: none; }
+
+/* ── teléfono acostado: ejercicio a la izquierda, respuesta a la derecha ── */
+@media (orientation: landscape) and (max-height: 500px) {
+  .play { max-width: 960px; position: relative; }
+  .play:has(> .pad, > .opts, > .sheet) { padding-right: calc(48% + 10px + var(--sar)); }
+  .play > .pad, .play > .opts, .play > .sheet { position: absolute; right: calc(14px + var(--sar)); width: calc(48% - 14px); max-width: none; top: calc(8px + var(--sat)); bottom: calc(12px + var(--sab)); max-height: none; margin: 0; }
+  .play > .pad { grid-auto-rows: 1fr; }
+  .play > .pad button { height: auto; min-height: 44px; }
+  .play > .opts { align-content: center; overflow-y: auto; }
+  .play > .sheet { align-content: start; }
+  .play .kbd { display: none; }
+  .stage .soro { max-height: 47dvh; }
+  .ghostbox .soro { max-height: 40dvh; }
+  .guide { max-height: 46dvh; }
+}

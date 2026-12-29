@@ -97,6 +97,15 @@ export default async function ({ browser, url, note, shot }) {
   }
   assert.equal(n, 9);
   assert.match(await p.locator('main').innerText(), /7 de 8/);
+  // Teléfono acostado: ejercicio y teclado completos, sin encimarse.
+  await p.setViewportSize({ width: 844, height: 390 });
+  await p.goto(url + '#/sesion?mode=libre&cats=multiplicacion&lvl=6');
+  await p.waitForSelector('.pad');
+  const [q, k] = [await p.locator('.given').boundingBox(), await p.locator('.pad').boundingBox()];
+  assert.ok(q.y > 50 && q.y + q.height <= 390 && k.y >= 0 && k.y + k.height <= 390 && q.x + q.width <= k.x, 'horizontal sin cortes');
+  await p.goto(url + '#/soroban/soro-valor/visual');
+  await p.waitForSelector('.soro');
+  assert.ok(await p.evaluate(() => { const s = document.querySelector('.stage'); return s.scrollHeight <= s.clientHeight + 1; }), 'el ábaco cabe completo acostado');
   assert.deepEqual(err, []);
   await c.close();
 }
