@@ -27,7 +27,9 @@ export default async function ({ browser, url, srv, note, shot }) {
 
   // Sin servidor y sin red: se cierra la pestaña y se vuelve a abrir.
   await srv.close();
-  await c.setOffline(true);
+  await assert.rejects(fetch(url), 'el servidor está apagado');
+  // En WebKit, setOffline() rompe la navegación aunque haya service worker («internal error»): ahí basta el servidor apagado.
+  if (browser.browserType().name() !== 'webkit') await c.setOffline(true);
   await p.close();
   p = await c.newPage();
   p.setDefaultTimeout(WAIT);
