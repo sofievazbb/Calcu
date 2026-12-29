@@ -294,7 +294,7 @@ export const SORO_SKILLS: SoroSkill[] = [
   },
   {
     id: 'soro-10r', name: 'Amigos del 10: resta', unit: 'Amigos del 10', lvl: 4, goal: 'Tomar una decena de la izquierda y regresar el complemento.',
-    teach: ['Tienes 13 y quieres restar 8. En unidades sólo hay 3.', 'Como 8 = 10 − 2, quita 1 en decenas y suma 2 en unidades.', 'Al restar el orden se invierte: primero la decena, después el complemento.'],
+    teach: ['Tienes 12 y quieres restar 8. En unidades sólo hay 2.', 'Como 8 = 10 − 2, quita 1 en decenas y suma 2 en unidades.', 'Al restar el orden se invierte: primero la decena, después el complemento.'],
     gen: (r, l) => chain(r, 'soro-10r', { digits: 2, terms: l >= 3 ? 3 : 2, need: 'amigos10', op: '-' }),
   },
   {

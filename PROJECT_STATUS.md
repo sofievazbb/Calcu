@@ -1,13 +1,23 @@
 # Estado del proyecto Numa
 
-Actualizado tras: **Etapa 3**.
+Actualizado tras: **núcleo completo (lógica de las etapas 1–11)**.
 
-| Etapa | Estado |
-|---|---|
-| 1. Arquitectura | Lista: Vite + React + TypeScript, rutas relativas para GitHub Pages |
-| 2. Motor matemático | Listo: racionales exactos (BigInt), analizador de expresiones, 14 categorías × 10 niveles |
-| 3. Biblioteca de técnicas | Contenido de 52 técnicas y sus generadores |
-| 4–14 | Pendientes |
+| Etapa | Lógica y pruebas | Interfaz |
+|---|---|---|
+| 1. Arquitectura | Lista | — |
+| 2. Motor matemático | Lista | — |
+| 3. Técnicas y lecciones | Lista | Pendiente |
+| 4. Soroban | Lista | Pendiente |
+| 5. Diagnóstico | Lista | Pendiente |
+| 6. Niveles y XP | Lista | Pendiente |
+| 7. Duelos | Lista | Pendiente |
+| 8. Retos | Lista | Pendiente |
+| 9. Exámenes | Lista | Pendiente |
+| 10. Entrenador y estadísticas | Lista | Pendiente |
+| 11. Finanzas y memoria | Lista | Pendiente |
+| 12. Diseño y móvil | — | Pendiente |
+| 13. PWA sin conexión | Configurada | Pendiente de probar |
+| 14. Publicación | Pendiente | Pendiente |
 
 ## Siguiente paso
-Pruebas del soroban, diagnóstico, progreso, bots, retos, exámenes, entrenador; después la interfaz.
+Interfaz en `src/ui` y `src/screens`; después pruebas en navegador, iconos y flujo de GitHub Pages.
