@@ -83,13 +83,21 @@ export function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boo
 }
 export function Dialog({ open, title, children, onClose }: { open: boolean; title: string; children: ReactNode; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const live = useRef(false);
   useLayoutEffect(() => {
     const d = ref.current!;
+    live.current = open;
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
   }, [open]);
+  // El navegador avisa el cierre con retraso, también cuando lo cierra la app: sólo cuenta si fue la persona (Esc).
+  const closed = () => {
+    if (!live.current) return;
+    live.current = false;
+    onClose();
+  };
   return (
-    <dialog ref={ref} aria-label={title} onClose={onClose} onCancel={onClose}>
+    <dialog ref={ref} aria-label={title} onClose={closed}>
       {open && (
         <div className="stack">
           <h2>{title}</h2>

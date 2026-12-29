@@ -22,6 +22,14 @@ export default async function ({ browser, url, note, shot }) {
   assert.match(await dlg.innerText(), /1 pregunta en blanco/);
   await dlg.getByRole('button', { name: 'Seguir respondiendo' }).click();
   await p.waitForFunction(() => document.querySelector('.play .link.num')?.textContent === '5/30');
+  if (await p.locator('.pad').count()) {
+    // El aviso de cierre del diálogo llega tarde: no debe reiniciar la pregunta ni borrar lo escrito.
+    await p.keyboard.press('7');
+    await p.evaluate(() => document.querySelectorAll('dialog').forEach((d) => d.dispatchEvent(new Event('close'))));
+    await p.waitForTimeout(60);
+    assert.match(await p.locator('.given').innerText(), /7/, 'lo escrito se conserva');
+    await p.keyboard.press('Backspace');
+  }
   await answer(p);
   await p.locator('.play .link.num').click();
   await shot(p, 'paleta');
