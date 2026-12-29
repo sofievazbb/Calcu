@@ -3,8 +3,10 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-const { chromium, devices } = createRequire(import.meta.url)('playwright');
-export { chromium, devices };
+const pw = createRequire(import.meta.url)('playwright');
+export const { chromium, devices } = pw;
+/** NAVEGADOR=webkit ejecuta las pruebas en el motor de Safari, el que usa el iPhone. */
+export const engine = pw[process.env.NAVEGADOR ?? 'chromium'];
 /** Espera máxima por acción; los servidores de integración son más lentos que una computadora normal. */
 export const WAIT = process.env.CI ? 30000 : 10000;
 

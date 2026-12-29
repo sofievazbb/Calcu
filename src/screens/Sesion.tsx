@@ -178,7 +178,7 @@ function Runner({ cfg, again }: { cfg: SessionCfg; again: () => void }) {
         {(cfg.mode === 'contrarreloj' || cfg.mode === 'supervivencia') && <span className="tag gold num" data-score>{s.score} {cfg.mode === 'contrarreloj' ? 'pts' : 'resueltas'}</span>}
         {cfg.mode === 'precision' && g.length > 0 && <span className="tag num">{pct(ok / g.length)}</span>}
         {(cfg.mode === 'memoria' || cfg.mode === 'soroban') && <span className="tag num">Nivel {s.level}</span>}
-        {s.total !== null && <span className="small muted num nowrap">{Math.min(g.length + 1, s.total)}/{s.total}</span>}
+        {s.total !== null && <span className="small muted num nowrap">{sheet ? g.length : Math.min(g.length + 1, s.total)}/{s.total}</span>}
         {left !== null && <span className={cx('clock', left < 10000 && 'low')} role="timer">{mmss(left)}</span>}
         {s.rules.hints && steps?.length ? (
           <button className="iconbtn" aria-label="Pedir una pista" disabled={hint || sheet} onClick={() => setHint(true)}><Icon n="bulb" /></button>

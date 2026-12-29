@@ -595,3 +595,8 @@ export const TECH: Record<string, Technique> = Object.fromEntries(TECHNIQUES.map
 export function techName(id: string): string {
   return TECH[id]?.name ?? MEM_BY_ID[id]?.name ?? (SORO_BY_ID[id] ? `Soroban: ${SORO_BY_ID[id].name.toLowerCase()}` : id);
 }
+/** El mismo nombre a mitad de una frase: sólo baja la inicial, para no escribir «iva». */
+export function techInline(id: string): string {
+  const n = techName(id);
+  return n.charAt(0).toLowerCase() + n.slice(1);
+}

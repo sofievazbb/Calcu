@@ -6,7 +6,7 @@ import { techState } from './progress';
 import { weakness } from './session';
 import { dueCards, type Card } from './srs';
 import { CAT_NAME, CATS, type Category } from './types';
-import { TECH, techName } from '../content/techniques';
+import { TECH, techName, techInline } from '../content/techniques';
 import { techsFor } from './diagnostic';
 
 /** Observación del entrenador. Cada frase cita cifras medidas; sin muestra suficiente no se afirma nada. */
@@ -58,7 +58,7 @@ export function insights(o: { agg: Agg; days: Record<string, DayAgg>; cards: Ite
       const lag = weak.find((x) => TECH[x.id]?.cat === c && x.rt !== null && x.rt > 1.5);
       out.push({
         id: `up-${c}`, tone: 'logro', weight: 55 + dAcc * 100,
-        text: `Tu precisión en ${name} subió ${Math.round(dAcc * 100)} puntos esta semana (${pc(b.ok / b.n)} → ${pc(a.ok / a.n)}).${lag ? ` Sin embargo, en «${techName(lag.id).toLowerCase()}» tardas ${lag.rt!.toFixed(1)} veces el tiempo objetivo.` : ''}`,
+        text: `Tu precisión en ${name} subió ${Math.round(dAcc * 100)} puntos esta semana (${pc(b.ok / b.n)} → ${pc(a.ok / a.n)}).${lag ? ` Sin embargo, en «${techInline(lag.id)}» tardas ${lag.rt!.toFixed(1)} veces el tiempo objetivo.` : ''}`,
         action: lag ? techAction(lag.id) : undefined,
       });
     } else if (dAcc <= -0.07) {
@@ -73,8 +73,8 @@ export function insights(o: { agg: Agg; days: Record<string, DayAgg>; cards: Ite
     out.push({
       id: `tech-${top.id}`, tone: 'alerta', weight: 58 + top.w * 40,
       text: slow
-        ? `Aciertas ${pc(top.acc)} en «${techName(top.id).toLowerCase()}», pero tardas ${top.rt!.toFixed(1)} veces el tiempo objetivo. Cinco minutos diarios de esta técnica bastan para automatizarla.`
-        : `En «${techName(top.id).toLowerCase()}» llevas ${pc(top.acc)} de aciertos en tus últimos ${top.n} intentos. Conviene volver al método antes de buscar velocidad.`,
+        ? `Aciertas ${pc(top.acc)} en «${techInline(top.id)}», pero tardas ${top.rt!.toFixed(1)} veces el tiempo objetivo. Cinco minutos diarios de esta técnica bastan para automatizarla.`
+        : `En «${techInline(top.id)}» llevas ${pc(top.acc)} de aciertos en tus últimos ${top.n} intentos. Conviene volver al método antes de buscar velocidad.`,
       action: slow || !TECH[top.id] ? techAction(top.id) : { label: 'Repasar la técnica', href: `#/tecnica/${top.id}` },
     });
   }

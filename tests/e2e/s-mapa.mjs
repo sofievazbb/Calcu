@@ -83,14 +83,19 @@ export default async function ({ browser, url, note, shot }) {
   assert.match(await p.locator('h1').innerText(), /Reto superado/);
   await p.goto(url + '#/entrenar/financiero');
   await p.getByRole('link', { name: 'Comenzar' }).click();
-  for (let i = 0; i < 8; i++) {
-    if (await p.locator('[data-next]').count()) await p.locator('[data-next]').click();
-    await answer(p, { wrong: i === 2 });
-    if (i === 2) await shot(p, 'financiero');
+  // Ocho ejercicios; el fallado vuelve tres turnos después sin contar en la nota.
+  let n = 0;
+  for (; n < 12 && !(await p.locator('[data-summary]').count()); n++) {
+    await answer(p, { wrong: n === 2 });
+    if (n === 2) {
+      await p.locator('[data-next]').waitFor();
+      assert.match(await p.locator('.play .top').innerText(), /3\/8/, 'el contador no se adelanta mientras lees la solución');
+      await shot(p, 'financiero');
+      await p.locator('[data-next]').click();
+    }
     await p.waitForTimeout(12);
   }
-  if (await p.locator('[data-next]').count()) await p.locator('[data-next]').click();
-  await p.waitForSelector('[data-summary]');
+  assert.equal(n, 9);
   assert.match(await p.locator('main').innerText(), /7 de 8/);
   assert.deepEqual(err, []);
   await c.close();

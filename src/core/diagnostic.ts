@@ -3,7 +3,7 @@ import { genCat, genTech } from './gens';
 import { Rng } from './rng';
 import type { DiagReport, ReportItem } from './model';
 import { ratio } from './model';
-import { TECHNIQUES, techName } from '../content/techniques';
+import { TECHNIQUES, techName, techInline } from '../content/techniques';
 import { TECH_RANK } from '../content/path';
 
 /** 4 rondas × 12 categorías = 48 preguntas. Tope global de 15 minutos y 60 s por pregunta. */
@@ -143,7 +143,7 @@ export function buildReport(items: (ReportItem & { round: number })[], totalMs: 
   if (weak.length) parts.push(`Donde más puedes crecer es en ${list(weak)}.`);
   if (slow.length) parts.push(`En ${list(slow)} aciertas, pero tardas más del tiempo objetivo.`);
   if (multi.length >= 3) parts.push(multiStep >= 0.7 ? 'Sostienes bien los cálculos de varios pasos.' : 'Los cálculos de varios pasos todavía te exigen demasiada memoria de trabajo.');
-  if (main) parts.push(`Tu principal oportunidad: ${techName(main).toLowerCase()}.`);
+  if (main) parts.push(`Tu principal oportunidad: ${techInline(main)}.`);
   return {
     items, ratings, n: items.length, ok, totalMs, maxLvl, multiStep, strong, weak, slow, focus,
     avgMs: items.length ? Math.round(items.reduce((s, x) => s + x.ms, 0) / items.length) : 0,

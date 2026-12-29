@@ -50,8 +50,28 @@ jobs:
         with:
           path: dist
 
+  # Las mismas pruebas en WebKit, el motor de Safari y de todas las apps web del iPhone.
+  safari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: |
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps webkit
+      - name: Pruebas en WebKit
+        env:
+          NAVEGADOR: webkit
+        run: npm run e2e
+
   publicar:
-    needs: probar
+    needs: [probar, safari]
     if: github.ref == 'refs/heads/main' && needs.probar.outputs.pages == 'si'
     runs-on: ubuntu-latest
     environment:

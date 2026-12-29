@@ -2,14 +2,14 @@
 // Uso: npm run build && npm run e2e [suite…]
 import { readdirSync, mkdirSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
-import { chromium, serve } from './lib.mjs';
+import { engine, serve } from './lib.mjs';
 
 const dir = new URL('./', import.meta.url);
 const all = readdirSync(dir).filter((f) => f.startsWith('s-')).map((f) => f.slice(2, -4));
 const want = process.argv.slice(2).length ? process.argv.slice(2) : all;
 const shots = process.env.SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
-const browser = await chromium.launch();
+const browser = await engine.launch();
 let bad = 0;
 const queue = [...want];
 const lanes = Math.max(2, Math.min(want.length, availableParallelism()));

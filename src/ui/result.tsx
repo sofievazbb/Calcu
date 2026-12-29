@@ -5,7 +5,7 @@ import { answerText, givenText, type Verdict } from '../core/answer';
 import { secs } from '../core/dates';
 import { techAction } from '../core/coach';
 import { techsToReview } from '../core/exams';
-import { TECH, techName } from '../content/techniques';
+import { TECH, techName, techInline } from '../content/techniques';
 import { Expr, Steps } from './math';
 import { Icon } from './icons';
 import { cx, Go } from './kit';
@@ -51,7 +51,7 @@ export function Solution({ last, onNext, label = 'Siguiente' }: { last: Last; on
         <strong style={{ fontSize: 20, color: v.ok ? 'var(--pri)' : 'var(--bad)' }}>{v.ok ? 'Correcto' : 'Respuesta: '}{!v.ok && <Expr s={answerText(e)} />}</strong>
         <p className="small muted">
           {v.ok ? `${secs(last.ms)}, objetivo ${secs(e.ms)}` : `Respondiste ${givenText(e.ans, last.given)}`}
-          {v.note ? `. ${v.note}` : ''}{TECH[e.tech] ? `. Método: ${techName(e.tech).toLowerCase()}` : ''}
+          {v.note ? `. ${v.note}` : ''}{TECH[e.tech] ? `. Método: ${techInline(e.tech)}` : ''}
         </p>
       </div>
       <Steps steps={e.steps} />
@@ -90,7 +90,7 @@ export function MissList({ items, max = 8 }: { items: Miss[]; max?: number }) {
             </p>
             {m.steps && m.steps.length > 0 && (
               <details className="small">
-                <summary><Icon n="next" /> Cómo se hace: {techName(m.tech).toLowerCase()}</summary>
+                <summary><Icon n="next" /> Cómo se hace: {techInline(m.tech)}</summary>
                 <Steps steps={m.steps} />
               </details>
             )}
